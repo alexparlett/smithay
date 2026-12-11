@@ -75,6 +75,10 @@ pub trait TextInputActivation {
 
     /// Code to run after text input is deactivated
     fn deactivated(&mut self) {}
+
+    /// Code to run when the active text input commits a new content type without being
+    /// enabled again, as a client moving focus between its own fields does
+    fn content_type_changed(&mut self, _hint: ContentHint, _purpose: ContentPurpose) {}
 }
 
 /// Extends [Seat] with text input functionality

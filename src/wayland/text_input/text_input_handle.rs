@@ -294,6 +294,7 @@ where
                 let mut new_state = mem::take(pending_state);
                 let _ = pending_state;
                 let active_text_input_id = &mut guard.active_text_input_id;
+                let enabling = new_state.enable == Some(true);
 
                 if active_text_input_id.is_some() && *active_text_input_id != Some(resource.id()) {
                     debug!("discarding text_input request since we already have an active one");
@@ -340,6 +341,9 @@ where
                 }
 
                 if let Some((hint, purpose)) = new_state.content_type.take() {
+                    if !enabling {
+                        state.content_type_changed(hint, purpose);
+                    }
                     self.input_method_handle.with_instance(move |input_method| {
                         input_method.object.content_type(hint, purpose);
                     });

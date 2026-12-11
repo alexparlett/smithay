@@ -156,6 +156,7 @@ is used for timestamps for synthesized events.
 
 ### Additions
 
+- `TextInputActivation::content_type_changed` runs when the active text input commits a new content type without being enabled again, as a client moving focus between its own fields does.
 - Add `WmWindowProperty::Other` to forward unrecognized X11 property changes to the compositor.
 
 
