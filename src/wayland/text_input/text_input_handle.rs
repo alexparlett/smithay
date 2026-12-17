@@ -352,6 +352,7 @@ where
                 if let Some(rect) = new_state.cursor_rectangle.take() {
                     self.input_method_handle
                         .set_text_input_rectangle::<D>(state, rect);
+                    state.cursor_rectangle_changed(rect);
                 }
 
                 self.input_method_handle.with_instance(|input_method| {
