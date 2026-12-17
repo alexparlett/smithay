@@ -56,6 +56,7 @@ use wayland_server::{Client, DataInit, Dispatch, DisplayHandle, GlobalDispatch, 
 
 use crate::{
     input::{Seat, SeatHandler},
+    utils::{Logical, Rectangle},
     wayland::{Dispatch2, GlobalData, GlobalDispatch2},
 };
 
@@ -79,6 +80,10 @@ pub trait TextInputActivation {
     /// Code to run when the active text input commits a new content type without being
     /// enabled again, as a client moving focus between its own fields does
     fn content_type_changed(&mut self, _hint: ContentHint, _purpose: ContentPurpose) {}
+
+    /// Code to run when the active text input commits its cursor rectangle, in the
+    /// coordinates of the surface that has text input focus
+    fn cursor_rectangle_changed(&mut self, _rect: Rectangle<i32, Logical>) {}
 }
 
 /// Extends [Seat] with text input functionality
